@@ -1,0 +1,111 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fce4ec;
+  font-family: Arial, sans-serif;
+}
+
+/* Contenitore busta */
+.container {
+  perspective: 1000px;
+}
+
+/* Busta */
+.envelope {
+  width: 300px;
+  height: 200px;
+  position: relative;
+}
+
+/* Aletta della busta */
+.flap {
+  width: 0;
+  height: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-bottom: 100px solid #c2185b;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top center;
+  animation: openFlap 2s forwards 1s;
+}
+
+/* Animazione apertura busta */
+@keyframes openFlap {
+  0% { transform: rotateX(0deg); }
+  100% { transform: rotateX(-180deg); }
+}
+
+/* Lettera all’interno della busta */
+.letter {
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-radius: 12px;
+  position: absolute;
+  top: 50px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  animation: showLetter 1s forwards 3s;
+}
+
+/* Far comparire la lettera dopo apertura busta */
+@keyframes showLetter {
+  0% { opacity: 0; transform: translateY(-50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Card */
+.card {
+  text-align: center;
+}
+
+/* Testo */
+.text {
+  font-size: 22px;
+  color: #c2185b;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+/* Cuore animato */
+.heart {
+  position: relative;
+  width: 45px;
+  height: 45px;
+  margin: 0 auto;
+  background: #e91e63;
+  transform: rotate(-45deg);
+  animation: beat 1s infinite ease-in-out 4s; /* parte dopo apertura */
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  background: #e91e63;
+  border-radius: 50%;
+}
+
+.heart::before { top: -22px; left: 0; }
+.heart::after { left: 22px; top: 0; }
+
+@keyframes beat {
+  0% { transform: rotate(-45deg) scale(1); }
+  50% { transform: rotate(-45deg) scale(1.25); }
+  100% { transform: rotate(-45deg) scale(1); }
+}
